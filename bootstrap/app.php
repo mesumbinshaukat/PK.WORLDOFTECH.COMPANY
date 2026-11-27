@@ -23,6 +23,15 @@ $app = new Laravel\Lumen\Application(
     dirname(__DIR__)
 );
 
+if (getenv('VERCEL') || isset($_ENV['VERCEL'])) {
+    foreach (['/tmp/storage/framework/views', '/tmp/storage/framework/cache', '/tmp/storage/framework/sessions', '/tmp/storage/logs'] as $dir) {
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0777, true);
+        }
+    }
+    $app->useStoragePath('/tmp/storage');
+}
+
 $app->withFacades();
 
 $app->withEloquent();
@@ -60,6 +69,7 @@ $app->singleton(
 */
 
 $app->configure('app');
+$app->configure('database');
 $app->configure('session');
 $app->configure('view');
 $app->configure('services_data');
