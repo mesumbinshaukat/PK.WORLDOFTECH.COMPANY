@@ -23,7 +23,8 @@ return [
                             : (file_exists('/etc/ssl/certs/ca-certificates.crt') ? '/etc/ssl/certs/ca-certificates.crt' : null))
                         : null
                 ),
-            ]) : [],
+                PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => env('DB_SSL_MODE') === 'REQUIRED' ? false : null,
+            ], fn ($v) => $v !== null) : [],
         ],
         'sqlite' => [
             'driver' => 'sqlite',
